@@ -100,7 +100,7 @@ def test_load(tmp_path):
 
     assert output_path.exists()
 
-    assert output_path.name == "wine_summary.csv"
+    assert output_path.name == "output_wine_summary.csv"
 
     saved_data = pd.read_csv(output_path)
 

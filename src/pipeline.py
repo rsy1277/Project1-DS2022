@@ -84,7 +84,7 @@ def load(summary, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Define the output file path
-    output_path = output_dir / "wine_summary.csv"
+    output_path = output_dir / "output_wine_summary.csv"
 
     # Save the DataFrame as a CSV file
     summary.to_csv(output_path, index=False)

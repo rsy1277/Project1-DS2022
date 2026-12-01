@@ -92,7 +92,7 @@ Python's pathlib module is used to construct the output file path and create the
 
 The resulting file is saved to:
 
-output/wine_summary.csv
+output/output_wine_summary.csv
 
 The output contains 13 rows and four columns, summarizing the average alcohol content and number of wine samples across different wine types and quality ratings.
 
@@ -134,7 +134,7 @@ _Running Tests Locally_
 Pytest automatically discovers and executes the five test functions, reports individual pass or fail results, and returns a nonzero exit status if a test fails (echo $?).
 
 **Expected Output**
-A reference copy of the full dataset's expected output is stored in expected/wine_summary.csv. This file contains 13 summary records representing 6,497 wine samples.
+A reference copy of the full dataset's expected output is stored in expected/expected_wine_summary.csv. This file contains 13 summary records representing 6,497 wine samples.
 
 ### 10. **
 
