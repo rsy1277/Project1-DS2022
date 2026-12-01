@@ -167,7 +167,9 @@ If the command produces NO output, the two files are identical!
 
 This command overrides the default container execution command and runs the five automated tests inside the Docker environment. A successful test run should report that all five tests passed.
 
+### 10: System Architecture
 
+![ETL Pipeline Architecture](assets/architecture.png)
 
 
 
