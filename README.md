@@ -169,7 +169,7 @@ This command overrides the default container execution command and runs the five
 
 ### 10: System Architecture
 
-![ETL Pipeline Architecture](assets/architecture.png)
+![ETL Pipeline Architecture](assets/project1_architecture.png)
 
 
 
