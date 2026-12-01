@@ -1,5 +1,12 @@
 # Project1-DS2022
-Build a containerized ETL pipeline
+
+## Project Overview
+
+This project implements a containerized Extract, Transform, and Load (ETL) pipeline using the UCI Wine Quality dataset to explore how average alcohol content varies across wine types and quality ratings.
+
+The pipeline combines, cleans, validates, and aggregates 6,497 red and white wine records into a summary containing 13 rows. Docker enables reproducible execution across local and cloud computing environments without requiring users to install application dependencies manually.
+
+The project also includes automated testing, execution metrics, a publicly distributed container image, and successful deployment on AWS EC2.
 
 ### **Data Source and Attribution**
 
@@ -43,7 +50,7 @@ The original Wine Quality dataset is distributed separately under its CC BY 4.0 
 
     1.  _uv init --bare_ : initialize project
     2. _uv add pandas_ : Install pandas for data processing
-    3. _uv add -dev pytest_ : Install pytest for data testing
+    3. _uv add --dev pytest_ : Install pytest for data testing
         --> Create pyproject.toml, uv.lock (dependency files to make project reproducible)
 
     We use **uv** for reproducibility and dependency management. Also for environment isolation (Creating a virtual environment (.venv) so project dependencies don't interfere with other Python projects), easy installations, and for Docker to easily recreate the project's dependency environment.
@@ -105,7 +112,7 @@ _The resulting summary contains four columns:_
 
 1. wine_type: Red or white wine
 2. quality: Wine quality rating
-3. ave_alcohol: Average alcohol percentage for the group
+3. avg_alcohol: Average alcohol percentage for the group
 4. wine_count: Number of wine samples in the group
 
 ### 7: **Implement the Load Function**
@@ -193,11 +200,11 @@ If the command produces NO output, the two files are identical!
 
 This command overrides the default container execution command and runs the five automated tests inside the Docker environment. A successful test run should report that all five tests passed.
 
-### 10: **System Architecture**
+### 11: **System Architecture**
 
 ![ETL Pipeline Architecture](assets/project1_architecture.png)
 
-### 11: **Published Docker Image (Extra Credit)**
+### 12: **Published Docker Image (Extra Credit)**
 
 The containerized ETL pipeline is published to GitHub Container Registry (GHCR), allowing users to execute the pipeline without cloning the repository or building the Docker image locally.
 
@@ -222,7 +229,7 @@ Docker automatically downloads the image if it is not already available locally.
 
 The published image contains all necessary dependencies, source code, sample input data, and automated tests. No local Python environment or image build is required.
 
-### 12: **ETL Pipeline on AWS EC2 (Extra Credit)**
+### 13: **ETL Pipeline on AWS EC2 (Extra Credit)**
 
 Cloud Environment
 - Cloud provider: Amazon Web Services (AWS)
@@ -236,11 +243,9 @@ Cloud Environment
 Docker was installed on the EC2 instance, and the published container image was downloaded directly from GitHub Container Registry.
 
 The following files were collected from the EC2 instance:
-
-![EC2 execution log](results/ec2-run.log)
-![EC2 environment information](results/ec2-environment.txt)
-![EC2-generated CSV output](results/ec2_wine_summary.csv)
-
+- [EC2 execution log](results/ec2-run.log)
+- [EC2 environment information](results/ec2-environment.txt)
+- [EC2-generated CSV output](results/ec2_wine_summary.csv)
 
 
 
