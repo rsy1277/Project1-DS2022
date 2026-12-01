@@ -48,21 +48,22 @@ The original Wine Quality dataset is distributed separately under its CC BY 4.0 
 
 ### 3: **Initialize the Python Project**
 
-    1.  _uv init --bare_ : initialize project
-    2. _uv add pandas_ : Install pandas for data processing
-    3. _uv add --dev pytest_ : Install pytest for data testing
-        --> Create pyproject.toml, uv.lock (dependency files to make project reproducible)
+1.  _uv init --bare_ : initialize project
+2. _uv add pandas_ : Install pandas for data processing
+3. _uv add --dev pytest_ : Install pytest for data testing
+    --> Create pyproject.toml, uv.lock (dependency files to make project reproducible)
 
-    We use **uv** for reproducibility and dependency management. Also for environment isolation (Creating a virtual environment (.venv) so project dependencies don't interfere with other Python projects), easy installations, and for Docker to easily recreate the project's dependency environment.
+We use **uv** for reproducibility and dependency management. Also for environment isolation (Creating a virtual environment (.venv) so project dependencies don't interfere with other Python projects), easy installations, and for Docker to easily recreate the project's dependency environment.
     
-    !! .venv (local virtual environment) is excluded from version control through .gitignore
+!! .venv (local virtual environment) is excluded from version control through .gitignore
 
 ### 4: **Download and Inspect Dataset - Wine Quality Dataset**
 
-    winequality-red.csv and winequality-white.csv contain the SAME variables --> can combine them into a single dataset!
+winequality-red.csv and winequality-white.csv contain the SAME variables --> can combine them into a single dataset!
 
 Use _curl_ to download both into _data/_
 Inspect dataset using Pandas:
+
     import pandas as pd
 
     red = pd.read_csv("data/winequality-red.csv", sep=";")
