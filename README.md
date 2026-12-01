@@ -82,7 +82,7 @@ _The resulting summary contains four columns:_
 3. ave_alcohol: Average alcohol percentage for the group
 4. wine_count: Number of wine samples in the group
 
-### 7. **Implement the Load Function**
+### 7: **Implement the Load Function**
 
 The loading stage saves the transformed wine summary as a CSV file in the output/ directory.
 
@@ -98,8 +98,45 @@ The output contains 13 rows and four columns, summarizing the average alcohol co
 
 The output directory will be mounted from the host machine when the pipeline is containerized with Docker, ensuring that the generated CSV file remains accessible after the container finishes executing.
 
-### 8. **Plan Metrics**
+### 8: **Run Metrics (Extra Credit)**
 
+The ETL pipeline incorporates run metrics to monitor execution performance, data quality, and processing results.
+
+The complete pipeline is encapsulated in a reusable **main()** function that accepts input and output directory paths. This function coordinates the extraction, transformation, and loading stages while collecting the following metrics:
+
+- Number of red and white wine records extracted
+- Total number of records read
+- Number of records accepted after data validation
+- Number of records rejected due to missing or invalid values
+- Number of aggregated records written to the output file
+- Total elapsed execution time
+- Output file location
+
+Python's built-in time.perf_counter() function is used to measure elapsed execution time across all three ETL stages.
+
+The number of rejected records is calculated by subtracting the number of accepted records from the total number of input records.
+
+These metrics improve pipeline observability by allowing users to monitor performance, identify potential data quality issues, and verify that the pipeline has successfully processed and saved the data.
+
+### 9: **Automated Testing**
+
+This project uses pytest to verify correctness, reliability, and reproducibility of the ETL pipeline.
+
+These automated test cases are implemented in tests/test_pipeline.py!
+
+Each test uses small, fixed input datasets and assertions that compare actual results with independently calculated expected results.
+
+The pytest tmp_path fixture provides isolated temporary directories for testing, preventing the tests from modifying the original datasets or generated output files.
+
+_Running Tests Locally_
+    uv run python -m pytest -v
+
+Pytest automatically discovers and executes the five test functions, reports individual pass or fail results, and returns a nonzero exit status if a test fails (echo $?).
+
+**Expected Output**
+A reference copy of the full dataset's expected output is stored in expected/wine_summary.csv. This file contains 13 summary records representing 6,497 wine samples.
+
+### 10. **
 
 
 
