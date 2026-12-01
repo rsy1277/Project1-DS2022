@@ -220,6 +220,27 @@ Docker automatically downloads the image if it is not already available locally.
         ghcr.io/rsy1277/wine-etl:0.1.0 \
         uv run --no-sync python -m pytest -v
 
+The published image contains all necessary dependencies, source code, sample input data, and automated tests. No local Python environment or image build is required.
+
+### 12: **ETL Pipeline on AWS EC2 (Extra Credit)**
+
+Cloud Environment
+- Cloud provider: Amazon Web Services (AWS)
+- Compute service: Amazon EC2
+- Instance type: t3.micro
+- Operating system: Amazon Linux 2023
+- Architecture: x86_64
+- Docker version: 25.0.14
+- Container image: ghcr.io/rsy1277/wine-etl:0.1.0
+
+Docker was installed on the EC2 instance, and the published container image was downloaded directly from GitHub Container Registry.
+
+The following files were collected from the EC2 instance:
+
+![EC2 execution log](results/ec2-run.log)
+![EC2 environment information](results/ec2-environment.txt)
+![EC2-generated CSV output](results/ec2_wine_summary.csv)
+
 
 
 

@@ -1,0 +1,24 @@
+wine_type  quality  avg_alcohol  wine_count
+      red        3         9.96          10
+      red        4        10.27          53
+      red        5         9.90         681
+      red        6        10.63         638
+      red        7        11.47         199
+      red        8        12.09          18
+    white        3        10.34          20
+    white        4        10.15         163
+    white        5         9.81        1457
+    white        6        10.58        2198
+    white        7        11.37         880
+    white        8        11.64         175
+    white        9        12.18           5
+
+--- ETL Run Metrics ---
+Red wine records read: 1599
+White wine records read: 4898
+Total records read: 6497
+Records accepted: 6497
+Records rejected: 0
+Records written: 13
+Elapsed time: 0.0303 seconds
+Output saved to: output/output_wine_summary.csv
