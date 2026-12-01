@@ -1,6 +1,32 @@
 # Project1-DS2022
 Build a containerized ETL pipeline
 
+### **Data Source and Attribution**
+
+This project uses the Wine Quality dataset from the UCI Machine Learning Repository.
+
+The dataset contains physicochemical measurements and quality ratings for red and white Portuguese Vinho Verde wines.
+
+**Dataset: Wine Quality**
+
+Authors: Paulo Cortez, António Cerdeira, Fernando Almeida, Telmo Matos, and José Reis
+
+Year: 2009
+
+Source: https://archive.ics.uci.edu/dataset/186/wine+quality
+
+Dataset license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The original datasets are included in the data/ directory to support reproducibility and allow the pipeline to execute without requiring external services or personal credentials.
+
+### **License**
+
+The source code for this project is licensed under the MIT License. See the LICENSE file for additional information.
+
+The original Wine Quality dataset is distributed separately under its CC BY 4.0 license.
+
+----------------------------------------------------------------------------
+
 ## _How I Completed the Project: Step-by-Step_
 
 ### 1: **Create Repository & Clone into Local Computer**
@@ -167,34 +193,36 @@ If the command produces NO output, the two files are identical!
 
 This command overrides the default container execution command and runs the five automated tests inside the Docker environment. A successful test run should report that all five tests passed.
 
-### 10: System Architecture
+### 10: **System Architecture**
 
 ![ETL Pipeline Architecture](assets/project1_architecture.png)
 
+### 11: **Published Docker Image (Extra Credit)**
 
-### **Data Source and Attribution**
+The containerized ETL pipeline is published to GitHub Container Registry (GHCR), allowing users to execute the pipeline without cloning the repository or building the Docker image locally.
 
-This project uses the Wine Quality dataset from the UCI Machine Learning Repository.
+Published image: ghcr.io/rsy1277/wine-etl:0.1.0
 
-The dataset contains physicochemical measurements and quality ratings for red and white Portuguese Vinho Verde wines.
+The image supports both linux/amd64 and linux/arm64 architectures.
 
-**Dataset: Wine Quality**
+**Run the Published Image**
+    mkdir -p output
 
-Authors: Paulo Cortez, António Cerdeira, Fernando Almeida, Telmo Matos, and José Reis
+    docker run --rm \
+        -v "$(pwd)/output:/app/output" \
+        ghcr.io/rsy1277/wine-etl:0.1.0
+        
+Docker automatically downloads the image if it is not already available locally. The pipeline processes the included sample datasets and saves the resulting CSV file to: output/output_wine_summary.csv
 
-Year: 2009
+**Run Automated Tests**
 
-Source: https://archive.ics.uci.edu/dataset/186/wine+quality
+    docker run --rm \
+        ghcr.io/rsy1277/wine-etl:0.1.0 \
+        uv run --no-sync python -m pytest -v
 
-Dataset license: Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-The original datasets are included in the data/ directory to support reproducibility and allow the pipeline to execute without requiring external services or personal credentials.
 
-### **License**
 
-The source code for this project is licensed under the MIT License. See the LICENSE file for additional information.
-
-The original Wine Quality dataset is distributed separately under its CC BY 4.0 license.
 
 
 
