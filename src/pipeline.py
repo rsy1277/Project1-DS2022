@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-
+import time
 
 def extract(data_dir):
     """Read the red and white wine CSV files."""
@@ -91,19 +91,47 @@ def load(summary, output_dir):
 
     return output_path
 
-if __name__ == "__main__":
+def main(data_dir="data", output_dir="output"):
+    """Run the complete ETL pipeline and report run metrics."""
+
+    # Start the timer
+    start_time = time.perf_counter()
 
     # Extract
-    red, white = extract("data")
+    red, white = extract(data_dir)
+
+    records_read = len(red) + len(white)
 
     # Transform
     summary = transform(red, white)
 
-    # Load
-    output_path = load(summary, "output")
+    records_accepted = int(summary["wine_count"].sum())
+    records_rejected = records_read - records_accepted
 
+    # Load
+    output_path = load(summary, output_dir)
+
+    records_written = len(summary)
+
+    # Calculate elapsed execution time
+    elapsed_time = time.perf_counter() - start_time
+
+    # Display transformed data
     print(summary.to_string(index=False))
-    print("\nSummary rows:", len(summary))
-    print("Total wines:", summary["wine_count"].sum())
-    print("Output saved to:", output_path)
-    
+
+    # Display run metrics
+    print("\n--- ETL Run Metrics ---")
+    print(f"Red wine records read: {len(red)}")
+    print(f"White wine records read: {len(white)}")
+    print(f"Total records read: {records_read}")
+    print(f"Records accepted: {records_accepted}")
+    print(f"Records rejected: {records_rejected}")
+    print(f"Records written: {records_written}")
+    print(f"Elapsed time: {elapsed_time:.4f} seconds")
+    print(f"Output saved to: {output_path}")
+
+    return output_path
+
+
+if __name__ == "__main__":
+    main()
