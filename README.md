@@ -172,6 +172,30 @@ This command overrides the default container execution command and runs the five
 ![ETL Pipeline Architecture](assets/project1_architecture.png)
 
 
+### **Data Source and Attribution**
+
+This project uses the Wine Quality dataset from the UCI Machine Learning Repository.
+
+The dataset contains physicochemical measurements and quality ratings for red and white Portuguese Vinho Verde wines.
+
+**Dataset: Wine Quality**
+
+Authors: Paulo Cortez, António Cerdeira, Fernando Almeida, Telmo Matos, and José Reis
+
+Year: 2009
+
+Source: https://archive.ics.uci.edu/dataset/186/wine+quality
+
+Dataset license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The original datasets are included in the data/ directory to support reproducibility and allow the pipeline to execute without requiring external services or personal credentials.
+
+### **License**
+
+The source code for this project is licensed under the MIT License. See the LICENSE file for additional information.
+
+The original Wine Quality dataset is distributed separately under its CC BY 4.0 license.
+
 
 
 
