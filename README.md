@@ -59,14 +59,21 @@ The extracted datasets contain:
 
 # 6: **Transform Function**
 
-**Five Transformations**
-1. Add wine_type column: distinguish red vs. white
-2. Combine both datasets: create a unified dataset
-3. Standardize column names: improve consistency and readability
-4. Handle missing and invalid names: ensure data quality
-5. Group and aggregate data: calculate average alcohol content by wine type and quality
-
 **_How does average alcohol content vary across wine types and quality ratings?_**
+
+The transformation stage processes the extracted red and white wine datasets to produce a summary of alcohol content across different wine types and quality ratings.
+
+The transformation logic is encapsulated in the transform() function in src/pipeline.py. The following transformations are performed:
+
+1. **Wine type identification**: A wine_type column is added to distinguish red and white wine samples.
+
+2. **Dataset integration**: The two datasets are combined using pd.concat() to create a unified DataFrame.
+
+3. **Column standardization**: Column names are converted to lowercase, surrounding whitespace is removed, and spaces are replaced with underscores.
+
+4. **Data validation and cleaning**: Alcohol content and quality ratings are converted to numeric values. Records containing missing or invalid values in these fields are excluded from the analysis.
+
+5. **Aggregation**: Records are grouped by wine type and quality rating to calculate average alcohol content and the number of wine samples in each group. Average alcohol content is rounded to two decimal places.
 
 
 
