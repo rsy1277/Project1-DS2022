@@ -136,7 +136,47 @@ Pytest automatically discovers and executes the five test functions, reports ind
 **Expected Output**
 A reference copy of the full dataset's expected output is stored in expected/expected_wine_summary.csv. This file contains 13 summary records representing 6,497 wine samples.
 
-### 10. **
+### 10. **Docker Containerization**
+
+The ETL pipeline is containerized using Docker to ensure reproducibility and portability across different computing environments. The Dockerfile uses a Python 3.14 slim base image and uv to install the dependencies specified in pyproject.toml and uv.lock, including pandas and pytest.
+
+The Docker image contains the pipeline source code, sample input data, and automated tests. A .dockerignore file excludes unnecessary local files, virtual environments, cached files, and previously generated outputs.
+
+**Prerequisites:** Docker installed and running
+**Build the Docker Image:** 
+    docker build -t wine-etl:0.1.0 .
+**Run the ETL Pipeline:** 
+    mkdir -p output
+
+    docker run --rm \
+      -v "$(pwd)/output:/app/output" \
+      wine-etl:0.1.0
+
+The container executes the extraction, transformation, and loading stages and displays the resulting summary and run metrics.
+
+A bind mount connects the host's output/ directory to /app/output inside the container. This allows the generated CSV file to persist on the host machine even after the container is removed.
+
+The generated output is saved to: output/output_wine_summary.csv
+
+**Verify the Output:** 
+    diff expected/expected_wine_summary.csv output/output_wine_summary.csv
+If the command produces NO output, the two files are identical!
+**Run Automated Tests Inside Docker:** 
+    docker run --rm wine-etl:0.1.0 \
+        uv run --no-sync python -m pytest -v
+
+This command overrides the default container execution command and runs the five automated tests inside the Docker environment. A successful test run should report that all five tests passed.
+
+
+
+
+
+
+
+
+
+
+
 
 
 
